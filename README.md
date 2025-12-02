@@ -10,12 +10,16 @@
 
 ## ✨ Features
 
-- 🎭 **Animated Duck** – Your new desktop companion lives in the system tray
-- 🖱️ **Mouse Reactive** – Waddles and animates when you move your mouse
-- ⚡ **Speed Sensitive** – Moves faster when you move faster!
-- 😴 **Idle Mode** – Rests peacefully when you stop moving
-- 📌 **Pinnable** – Pin it to your taskbar for easy access
-- 🪶 **Lightweight** – Minimal CPU and memory usage
+- 🎭 **Animated Duck(s)** – One or many companions can live in the system tray
+- 🖱️ **Click Interactions** – Give the pet a boop to trigger special reactions
+- 💬 **Random Messages** – Occasional motivational tips arrive via tooltips
+- ⏰ **Break Scheduler** – Gentle reminders to stretch and hydrate
+- 📊 **Activity Tracker** – Logs how much you've moved the mouse today
+- 🌙 **Day/Night Mode** – Automatically swap GIFs based on the time of day
+- 🎮 **Mini Games** – Launch a quick click-speed game right from the tray
+- 👥 **Multiple Pets** – Summon extra companions or run in desktop-pet mode
+- 🚀 **Start with Windows** – Optional auto-start toggle in settings
+- 🎨 **Custom Themes** – Light, dark, or auto theme for the settings window
 
 ---
 
@@ -36,6 +40,22 @@ python taskbar_duck.py
 ```
 
 That's it! 🎉 Look for the duck in your system tray (click the `^` arrow near the clock if you don't see it).
+
+---
+
+## 🆕 What’s New
+
+- **Click Interactions** – Left-click the tray pet to trigger unique animations or instantly launch the built-in mini game.
+- **Random Messages** – Enable surprise reminders (hydration, posture, kudos) with a configurable interval.
+- **Break Scheduler** – Pick an interval and get a gentle nudge to step away.
+- **Activity Tracker** – Track daily mouse movement totals and review the last week directly from the tray menu.
+- **Day/Night Mode** – Assign separate GIFs and switch times to automatically change the pet’s vibe.
+- **Mini Games** – Launch the “Duck Dash” click-speed challenge from the tray anytime.
+- **Multiple Pets & Desktop Mode** – Add as many tray companions as you like or let a gif roam the desktop in a frameless window.
+- **Startup Toggle** – Flip a switch to register/unregister the pet with Windows startup.
+- **Custom Themes** – Choose light, dark, or auto theme for the settings window.
+
+All of these options live on the refreshed Settings window (right-click the tray icon → **Settings**).
 
 ---
 
@@ -61,33 +81,30 @@ Want your duck always visible?
 
 ## 🛠️ Customization
 
-### Use Your Own GIF
+### Use Your Own GIFs
 
-Simply replace `duck.gif` in the project folder with any GIF you like! The duck will automatically use your new animation.
+Drop GIFs into the `gifs/` folder (or add them via the **Add Custom Pet** button). They immediately appear in the settings window for:
 
-**Tips for best results:**
-- Use a square GIF (e.g., 64x64 or 128x128)
-- Transparent background works best
-- Looping animations look smoothest
+- Primary pet selection
+- Day/Night assignments
+- Companion list (multiple pets)
 
-### Adjust Sensitivity
+Square, looping GIFs at 64–160 px with transparent backgrounds look best.
 
-In `taskbar_duck.py`, you can tweak these values:
+### Settings Window Highlights
 
-```python
-# In check_mouse() method:
-if delta > 3:  # Lower = more sensitive to movement
-    speed = max(80, min(delta * 12, 300))  # Adjust animation speed range
-```
+- **Pet Tab** – Choose the base pet, tune animation speed/sensitivity, manage companions, and resize the tray icon.
+- **Behavior Tab** – Toggle click reactions, random tips, day/night mode, and configure the desktop pet (size + speed).
+- **Wellness Tab** – Enable break reminders, set intervals, turn on the activity tracker, and allow/disable mini games.
+- **Appearance Tab** – Switch between light/dark/auto theme and toggle “Start with Windows.”
 
----
+### Desktop Pet Mode
 
-## 🤝 Contributing
+Enable **Desktop Pet** on the Behavior tab to spawn a frameless always-on-top friend that wanders around your monitor. Configure its size/speed to match your vibe.
 
-Got ideas to make the duck even better? Feel free to:
-- 🐛 Report bugs
-- 💡 Suggest features  
-- 🔧 Submit pull requests
+### Startup Toggle
+
+Flip the **Launch with Windows login** checkbox to register/unregister the pet in `HKCU/Software/Microsoft/Windows/CurrentVersion/Run`. No manual registry editing required.
 
 ---
 
